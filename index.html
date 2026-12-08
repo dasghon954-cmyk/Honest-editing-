@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trustfully Editing Zone | Video Editing & Thumbnail Design</title>
+  <meta name="description" content="Trustfully Editing Zone - Professional long video editing, thumbnail design and creative editing services. Book your free demo today." />
+
+  <!-- ===== GOOGLE FONTS ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ===== FONT AWESOME (ICONS) ===== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- ===== TAILWIND CSS ===== -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* ---- COLORS & FONTS: yahan se poori website ke colors change kar sakte ho ---- */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:    '#0b0f1e',   // main dark background
+            panel:  '#121830',   // card background
+            line:   '#222b4d',   // borders
+            brand:  '#7c3aed',   // primary violet
+            brand2: '#a78bfa',   // light violet
+            accent: '#f59e0b',   // amber / gold highlight
+            wa:     '#25d366'    // WhatsApp green
+          },
+          fontFamily: {
+            body: ['Poppins', 'sans-serif'],
+            head: ['Space Grotesk', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: #0b0f1e; color: #e5e7f5; }
+    h1, h2, h3, .font-head { font-family: 'Space Grotesk', sans-serif; }
+
+    /* Gradient text helper */
+    .grad-text {
+      background: linear-gradient(90deg, #a78bfa, #f59e0b);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    /* Hero background glow */
+    .hero-bg {
+      background:
+        radial-gradient(600px circle at 15% 20%, rgba(124,58,237,.35), transparent 60%),
+        radial-gradient(500px circle at 85% 70%, rgba(245,158,11,.18), transparent 60%),
+        #0b0f1e;
+    }
+    /* Scroll reveal animation */
+    .reveal { opacity: 0; transform: translateY(24px); transition: all .7s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+    /* Card hover */
+    .card { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+    .card:hover { transform: translateY(-6px); border-color: #7c3aed; box-shadow: 0 15px 40px -15px rgba(124,58,237,.5); }
+    /* Form inputs */
+    .field {
+      width: 100%; background: #0b0f1e; border: 1px solid #222b4d; border-radius: .75rem;
+      padding: .8rem 1rem; color: #e5e7f5; outline: none; transition: border-color .2s;
+    }
+    .field:focus { border-color: #7c3aed; }
+    .field::placeholder { color: #6b7399; }
+    /* WhatsApp floating pulse */
+    @keyframes pulse-wa { 0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)} 70%{box-shadow:0 0 0 18px rgba(37,211,102,0)} 100%{box-shadow:0 0 0 0 rgba(37,211,102,0)} }
+    .wa-float { animation: pulse-wa 2s infinite; }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <!-- =====================================================
+       NAVBAR
+       ===================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 backdrop-blur bg-ink/80 border-b border-line">
+    <nav class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <!-- Logo / Business name -->
+      <a href="#home" class="flex items-center gap-2 font-head font-bold text-lg">
+        <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand to-accent flex items-center justify-center">
+          <i class="fa-solid fa-clapperboard text-white text-sm"></i>
+        </span>
+        <span>Trustfully <span class="grad-text">Editing Zone</span></span>
+      </a>
+
+      <!-- Desktop menu -->
+      <ul class="hidden md:flex items-center gap-8 text-sm text-gray-300">
+        <li><a href="#home" class="hover:text-brand2">Home</a></li>
+        <li><a href="#about" class="hover:text-brand2">About</a></li>
+        <li><a href="#services" class="hover:text-brand2">Services</a></li>
+        <li><a href="#process" class="hover:text-brand2">Process</a></li>
+        <li><a href="#demo" class="hover:text-brand2">Free Demo</a></li>
+        <li><a href="#contact" class="hover:text-brand2">Contact</a></li>
+      </ul>
+      <a href="#demo" class="hidden md:inline-block bg-brand hover:bg-violet-600 text-white text-sm font-medium px-5 py-2 rounded-full transition">Book Free Demo</a>
+
+      <!-- Mobile menu button -->
+      <button id="menuBtn" class="md:hidden text-2xl" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-panel border-t border-line">
+      <ul class="flex flex-col px-4 py-3 text-sm">
+        <li><a href="#home" class="block py-2">Home</a></li>
+        <li><a href="#about" class="block py-2">About</a></li>
+        <li><a href="#services" class="block py-2">Services</a></li>
+        <li><a href="#process" class="block py-2">Process</a></li>
+        <li><a href="#demo" class="block py-2">Free Demo</a></li>
+        <li><a href="#contact" class="block py-2">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- =====================================================
+       HERO SECTION
+       ===================================================== -->
+  <section id="home" class="hero-bg pt-32 pb-20 md:pt-40 md:pb-28">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <span class="inline-flex items-center gap-2 text-xs font-medium bg-brand/20 text-brand2 border border-brand/40 px-3 py-1 rounded-full mb-5">
+          <i class="fa-solid fa-star text-accent"></i> Trusted Creative Editing Partner
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+          Videos & Thumbnails That <span class="grad-text">Get More Views</span>
+        </h1>
+        <p class="mt-5 text-gray-400 text-base md:text-lg leading-relaxed">
+          Professional long video editing, eye-catching thumbnail design and creative editing services for YouTubers, brands and businesses. Fast delivery, honest pricing, unlimited love for your content.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#demo" class="bg-gradient-to-r from-brand to-violet-500 hover:opacity-90 text-white font-medium px-7 py-3 rounded-full transition">
+            <i class="fa-solid fa-gift mr-2"></i>Get Free Demo
+          </a>
+          <a href="https://wa.me/918900021492?text=Hi%2C%20I%20want%20to%20know%20about%20your%20editing%20services" target="_blank" rel="noopener"
+             class="bg-wa hover:opacity-90 text-white font-medium px-7 py-3 rounded-full transition">
+            <i class="fa-brands fa-whatsapp mr-2 text-lg"></i>Chat on WhatsApp
+          </a>
+        </div>
+
+        <!-- Quick stats -->
+        <div class="mt-10 grid grid-cols-3 gap-4 max-w-md">
+          <div><p class="font-head text-2xl font-bold text-white">100+</p><p class="text-xs text-gray-400">Projects Done</p></div>
+          <div><p class="font-head text-2xl font-bold text-white">50+</p><p class="text-xs text-gray-400">Happy Clients</p></div>
+          <div><p class="font-head text-2xl font-bold text-white">24-48h</p><p class="text-xs text-gray-400">Fast Delivery</p></div>
+        </div>
+        <!-- NOTE: Upar ke numbers (100+, 50+) apne real numbers se change kar lena -->
+      </div>
+
+      <!-- Hero visual (mock video editor timeline) -->
+      <div class="reveal">
+        <div class="bg-panel border border-line rounded-2xl p-5 shadow-2xl">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+            <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+            <span class="ml-3 text-xs text-gray-500">editing_timeline.proj</span>
+          </div>
+          <div class="aspect-video rounded-xl bg-gradient-to-br from-brand/40 via-ink to-accent/30 flex items-center justify-center border border-line">
+            <i class="fa-solid fa-circle-play text-6xl text-white/90"></i>
+          </div>
+          <div class="mt-4 space-y-2">
+            <div class="h-3 rounded bg-brand/70 w-4/5"></div>
+            <div class="h-3 rounded bg-accent/70 w-3/5 ml-8"></div>
+            <div class="h-3 rounded bg-brand2/60 w-2/3 ml-3"></div>
+            <div class="h-3 rounded bg-emerald-400/60 w-1/2 ml-14"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       ABOUT SECTION
+       ===================================================== -->
+  <section id="about" class="py-20 bg-panel/40">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal grid grid-cols-2 gap-4">
+        <div class="card bg-panel border border-line rounded-2xl p-6 text-center">
+          <i class="fa-solid fa-handshake text-3xl text-accent"></i>
+          <p class="mt-3 font-semibold">Honest Work</p>
+          <p class="text-xs text-gray-400 mt-1">Clear communication, no hidden charges</p>
+        </div>
+        <div class="card bg-panel border border-line rounded-2xl p-6 text-center mt-8">
+          <i class="fa-solid fa-bolt text-3xl text-brand2"></i>
+          <p class="mt-3 font-semibold">Quick Delivery</p>
+          <p class="text-xs text-gray-400 mt-1">On-time delivery, every time</p>
+        </div>
+        <div class="card bg-panel border border-line rounded-2xl p-6 text-center">
+          <i class="fa-solid fa-palette text-3xl text-brand2"></i>
+          <p class="mt-3 font-semibold">Creative Design</p>
+          <p class="text-xs text-gray-400 mt-1">Unique style for your brand</p>
+        </div>
+        <div class="card bg-panel border border-line rounded-2xl p-6 text-center mt-8">
+          <i class="fa-solid fa-rotate text-3xl text-accent"></i>
+          <p class="mt-3 font-semibold">Free Revisions</p>
+          <p class="text-xs text-gray-400 mt-1">Tab tak edit jab tak aap khush</p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p class="text-brand2 font-medium text-sm uppercase tracking-widest">About Us</p>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">Aapke content ko <span class="grad-text">professional touch</span> dete hain</h2>
+        <p class="mt-5 text-gray-400 leading-relaxed">
+          <strong class="text-white">Trustfully Editing Zone</strong> ek creative editing studio hai jahan hum long video editing, thumbnail design aur har tarah ki editing services provide karte hain. Hamara maqsad simple hai: aapka content aise present karna ki audience ruk kar dekhe.
+        </p>
+        <p class="mt-4 text-gray-400 leading-relaxed">
+          Chahe aap YouTuber ho, business owner ho ya content creator, hum aapki vision ko samajh kar high-quality output dete hain, bilkul time par aur fair price mein.
+        </p>
+        <ul class="mt-6 space-y-3 text-sm">
+          <li><i class="fa-solid fa-circle-check text-accent mr-2"></i>Professional software & smooth workflow</li>
+          <li><i class="fa-solid fa-circle-check text-accent mr-2"></i>Retention-focused editing for YouTube</li>
+          <li><i class="fa-solid fa-circle-check text-accent mr-2"></i>Free demo before you commit</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SERVICES SECTION
+       Naya service add karna ho to koi ek <div class="card ..."> copy-paste kar lo
+       ===================================================== -->
+  <section id="services" class="py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <p class="text-brand2 font-medium text-sm uppercase tracking-widest">Our Services</p>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">Hum kya kya <span class="grad-text">karte hain</span></h2>
+        <p class="text-gray-400 mt-3">Aapki har creative zaroorat ke liye ek hi jagah.</p>
+      </div>
+
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Service 1 -->
+        <div class="card reveal bg-panel border border-line rounded-2xl p-7">
+          <div class="w-14 h-14 rounded-xl bg-brand/20 text-brand2 flex items-center justify-center text-2xl"><i class="fa-solid fa-film"></i></div>
+          <h3 class="mt-5 text-xl font-semibold">Long Video Editing</h3>
+          <p class="mt-2 text-sm text-gray-400 leading-relaxed">YouTube, podcasts, vlogs aur documentaries ke liye professional long-form editing: cuts, transitions, music, captions aur color grading.</p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="card reveal bg-panel border border-line rounded-2xl p-7">
+          <div class="w-14 h-14 rounded-xl bg-accent/20 text-accent flex items-center justify-center text-2xl"><i class="fa-solid fa-image"></i></div>
+          <h3 class="mt-5 text-xl font-semibold">Thumbnail Design</h3>
+          <p class="mt-2 text-sm text-gray-400 leading-relaxed">Click-worthy, high-CTR thumbnails jo aapke video ko bheed mein alag dikhaye. Bold text, sharp colors aur clean look.</p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="card reveal bg-panel border border-line rounded-2xl p-7">
+          <div class="w-14 h-14 rounded-xl bg-brand/20 text-brand2 flex items-center justify-center text-2xl"><i class="fa-solid fa-bolt-lightning"></i></div>
+          <h3 class="mt-5 text-xl font-semibold">Short Video / Reels Editing</h3>
+          <p class="mt-2 text-sm text-gray-400 leading-relaxed">Instagram Reels, YouTube Shorts aur TikTok style fast-paced edits with trending effects aur subtitles.</p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="card reveal bg-panel border border-line rounded-2xl p-7">
+          <div class="w-14 h-14 rounded-xl bg-accent/20 text-accent flex items-center justify-center text-2xl"><i class="fa-solid fa-pen-ruler"></i></div>
+          <h3 class="mt-5 text-xl font-semibold">Graphic & Creative Design</h3>
+          <p class="mt-2 text-sm text-gray-400 leading-relaxed">Banners, social media posts, channel art aur branding designs jo aapki identity ko strong banayein.</p>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="card reveal bg-panel border border-line rounded-2xl p-7">
+          <div class="w-14 h-14 rounded-xl bg-brand/20 text-brand2 flex items-center justify-center text-2xl"><i class="fa-solid fa-closed-captioning"></i></div>
+          <h3 class="mt-5 text-xl font-semibold">Subtitles & Sound Design</h3>
+          <p class="mt-2 text-sm text-gray-400 leading-relaxed">Accurate captions, background music, sound effects aur audio cleanup for a polished final video.</p>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="card reveal bg-panel border border-line rounded-2xl p-7">
+          <div class="w-14 h-14 rounded-xl bg-accent/20 text-accent flex items-center justify-center text-2xl"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h3 class="mt-5 text-xl font-semibold">Custom Editing Work</h3>
+          <p class="mt-2 text-sm text-gray-400 leading-relaxed">Koi special requirement hai? Bata do, hum aapke project ke hisaab se custom editing solution banayenge.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       PROCESS SECTION
+       ===================================================== -->
+  <section id="process" class="py-20 bg-panel/40">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <p class="text-brand2 font-medium text-sm uppercase tracking-widest">How It Works</p>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">Kaam shuru karna <span class="grad-text">bahut aasaan</span></h2>
+      </div>
+
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal text-center">
+          <div class="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-brand to-accent flex items-center justify-center font-head text-2xl font-bold">1</div>
+          <h3 class="mt-4 font-semibold">Contact Karo</h3>
+          <p class="text-sm text-gray-400 mt-1">Form ya WhatsApp se apni requirement batao.</p>
+        </div>
+        <div class="reveal text-center">
+          <div class="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-brand to-accent flex items-center justify-center font-head text-2xl font-bold">2</div>
+          <h3 class="mt-4 font-semibold">Free Demo</h3>
+          <p class="text-sm text-gray-400 mt-1">Hum aapko ek free sample edit banake dikhate hain.</p>
+        </div>
+        <div class="reveal text-center">
+          <div class="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-brand to-accent flex items-center justify-center font-head text-2xl font-bold">3</div>
+          <h3 class="mt-4 font-semibold">Editing Shuru</h3>
+          <p class="text-sm text-gray-400 mt-1">Demo pasand aaye to poora project start hota hai.</p>
+        </div>
+        <div class="reveal text-center">
+          <div class="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-brand to-accent flex items-center justify-center font-head text-2xl font-bold">4</div>
+          <h3 class="mt-4 font-semibold">Delivery</h3>
+          <p class="text-sm text-gray-400 mt-1">Time par final video, free revisions ke saath.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       FREE DEMO BOOKING SECTION
+       Is form ka data Web3Forms ke through aapki email par jayega
+       ===================================================== -->
+  <section id="demo" class="py-20">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="rounded-3xl border border-brand/40 bg-gradient-to-br from-brand/20 via-panel to-accent/10 p-6 md:p-12 grid md:grid-cols-2 gap-10">
+
+        <div class="reveal">
+          <span class="inline-block text-xs font-semibold bg-accent text-ink px-3 py-1 rounded-full">100% FREE</span>
+          <h2 class="text-3xl md:text-4xl font-bold mt-4">Free Demo / Trial <span class="grad-text">Book Karo</span></h2>
+          <p class="text-gray-300 mt-4 leading-relaxed">Pehle hamara kaam dekho, phir decide karo. Apni service select karo, date chuno aur hum aapko free demo banake dikhayenge. Koi payment nahi, koi pressure nahi.</p>
+          <ul class="mt-6 space-y-3 text-sm text-gray-300">
+            <li><i class="fa-solid fa-circle-check text-accent mr-2"></i>No payment needed for demo</li>
+            <li><i class="fa-solid fa-circle-check text-accent mr-2"></i>Reply within a few hours</li>
+            <li><i class="fa-solid fa-circle-check text-accent mr-2"></i>Choose any service</li>
+          </ul>
+        </div>
+
+        <!-- DEMO BOOKING FORM -->
+        <form id="demoForm" class="reveal space-y-4">
+          <!-- Web3Forms hidden fields -->
+          <input type="hidden" name="access_key" class="w3f-key" />
+          <input type="hidden" name="subject" value="New FREE DEMO Booking - Trustfully Editing Zone" />
+          <input type="hidden" name="from_name" value="Trustfully Editing Zone Website" />
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none" /> <!-- spam protection -->
+
+          <input type="text" name="name" required placeholder="Your Name" class="field" />
+          <input type="tel" name="phone" required placeholder="Phone / WhatsApp Number" class="field" />
+          <input type="email" name="email" placeholder="Email (optional)" class="field" />
+          <select name="service" required class="field">
+            <option value="" disabled selected>Select Service</option>
+            <option>Long Video Editing</option>
+            <option>Thumbnail Design</option>
+            <option>Short Video / Reels Editing</option>
+            <option>Graphic & Creative Design</option>
+            <option>Subtitles & Sound Design</option>
+            <option>Custom Editing Work</option>
+          </select>
+          <div class="grid grid-cols-2 gap-4">
+            <input type="date" name="preferred_date" id="demoDate" required class="field" />
+            <select name="preferred_time" class="field">
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+            </select>
+          </div>
+          <textarea name="message" rows="3" placeholder="Project details (optional)" class="field"></textarea>
+
+          <button type="submit" class="w-full bg-gradient-to-r from-brand to-violet-500 hover:opacity-90 text-white font-semibold py-3 rounded-xl transition">
+            <i class="fa-solid fa-calendar-check mr-2"></i>Book My Free Demo
+          </button>
+          <p id="demoMsg" class="text-sm text-center hidden"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       CONTACT SECTION
+       ===================================================== -->
+  <section id="contact" class="py-20 bg-panel/40">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <p class="text-brand2 font-medium text-sm uppercase tracking-widest">Contact</p>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">Aaiye <span class="grad-text">baat karte hain</span></h2>
+        <p class="text-gray-400 mt-3">Koi sawal ya project? Message bhejo, hum jaldi reply karenge.</p>
+      </div>
+
+      <div class="mt-12 grid md:grid-cols-5 gap-8">
+
+        <!-- Contact info -->
+        <div class="md:col-span-2 space-y-4 reveal">
+          <a href="tel:+918900021492" class="card flex items-center gap-4 bg-panel border border-line rounded-2xl p-5">
+            <span class="w-12 h-12 rounded-xl bg-brand/20 text-brand2 flex items-center justify-center text-lg"><i class="fa-solid fa-phone"></i></span>
+            <span><span class="block text-xs text-gray-400">Call Us</span><span class="font-medium">89000-21492</span></span>
+          </a>
+          <a href="https://wa.me/918900021492?text=Hi%2C%20I%20want%20to%20know%20about%20your%20editing%20services" target="_blank" rel="noopener" class="card flex items-center gap-4 bg-panel border border-line rounded-2xl p-5">
+            <span class="w-12 h-12 rounded-xl bg-wa/20 text-wa flex items-center justify-center text-xl"><i class="fa-brands fa-whatsapp"></i></span>
+            <span><span class="block text-xs text-gray-400">WhatsApp</span><span class="font-medium">89000-21492</span></span>
+          </a>
+          <a href="mailto:honesteditimgzone@gmail.com" class="card flex items-center gap-4 bg-panel border border-line rounded-2xl p-5">
+            <span class="w-12 h-12 rounded-xl bg-accent/20 text-accent flex items-center justify-center text-lg"><i class="fa-solid fa-envelope"></i></span>
+            <span class="min-w-0"><span class="block text-xs text-gray-400">Email</span><span class="font-medium break-all">honesteditimgzone@gmail.com</span></span>
+          </a>
+        </div>
+
+        <!-- Contact form -->
+        <form id="contactForm" class="md:col-span-3 reveal bg-panel border border-line rounded-2xl p-6 md:p-8 space-y-4">
+          <!-- Web3Forms hidden fields -->
+          <input type="hidden" name="access_key" class="w3f-key" />
+          <input type="hidden" name="subject" value="New Contact Message - Trustfully Editing Zone" />
+          <input type="hidden" name="from_name" value="Trustfully Editing Zone Website" />
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input type="text" name="name" required placeholder="Your Name" class="field" />
+            <input type="email" name="email" required placeholder="Your Email" class="field" />
+          </div>
+          <input type="tel" name="phone" placeholder="Phone Number (optional)" class="field" />
+          <textarea name="message" rows="5" required placeholder="Aapka message..." class="field"></textarea>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="submit" class="flex-1 bg-gradient-to-r from-brand to-violet-500 hover:opacity-90 text-white font-semibold py-3 rounded-xl transition">
+              <i class="fa-solid fa-paper-plane mr-2"></i>Send Message
+            </button>
+            <a href="https://wa.me/918900021492?text=Hi%2C%20I%20want%20to%20know%20about%20your%20editing%20services" target="_blank" rel="noopener"
+               class="flex-1 text-center bg-wa hover:opacity-90 text-white font-semibold py-3 rounded-xl transition">
+              <i class="fa-brands fa-whatsapp mr-2 text-lg"></i>WhatsApp Us
+            </a>
+          </div>
+          <p id="contactMsg" class="text-sm text-center hidden"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       FOOTER
+       ===================================================== -->
+  <footer class="border-t border-line bg-ink pt-12 pb-6">
+    <div class="max-w-6xl mx-auto px-4 grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+      <div>
+        <a href="#home" class="flex items-center gap-2 font-head font-bold text-lg">
+          <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand to-accent flex items-center justify-center"><i class="fa-solid fa-clapperboard text-white text-sm"></i></span>
+          Trustfully <span class="grad-text">Editing Zone</span>
+        </a>
+        <p class="text-sm text-gray-400 mt-4">Professional video editing & thumbnail design for creators and brands.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-3">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#about" class="hover:text-brand2">About</a></li>
+          <li><a href="#services" class="hover:text-brand2">Services</a></li>
+          <li><a href="#demo" class="hover:text-brand2">Free Demo</a></li>
+          <li><a href="#contact" class="hover:text-brand2">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-3">Get In Touch</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><i class="fa-solid fa-phone w-5 text-brand2"></i>89000-21492</li>
+          <li><i class="fa-brands fa-whatsapp w-5 text-wa"></i>89000-21492</li>
+          <li class="break-all"><i class="fa-solid fa-envelope w-5 text-accent"></i>honesteditimgzone@gmail.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 mt-10 pt-5 border-t border-line text-center text-xs text-gray-500">
+      &copy; <span id="year"></span> Trustfully Editing Zone. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button (hamesha screen par dikhega) -->
+  <a href="https://wa.me/918900021492?text=Hi%2C%20I%20want%20to%20know%20about%20your%20editing%20services" target="_blank" rel="noopener"
+     class="wa-float fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-wa text-white flex items-center justify-center text-3xl shadow-lg" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- =====================================================
+       JAVASCRIPT
+       ===================================================== -->
+  <script>
+    /* ---------- SETTINGS: yahan apni details change karo ---------- */
+    const WEB3FORMS_KEY = "xxxx-xxxx-XXXX";   // <-- apni asli Web3Forms Access Key yahan paste karo
+
+    // Saare forms mein access key automatically set ho jayegi
+    document.querySelectorAll('.w3f-key').forEach(el => el.value = WEB3FORMS_KEY);
+
+    /* ---------- Mobile menu toggle ---------- */
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    /* ---------- Footer year ---------- */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ---------- Demo date: aaj se pehle ki date select nahi ho sakti ---------- */
+    document.getElementById('demoDate').min = new Date().toISOString().split('T')[0];
+
+    /* ---------- Scroll reveal animation ---------- */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ---------- Web3Forms submit handler (dono forms ke liye) ---------- */
+    function handleForm(formId, msgId, successText) {
+      const form = document.getElementById(formId);
+      const msg = document.getElementById(msgId);
+      const btn = form.querySelector('button[type="submit"]');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const original = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Sending...';
+        msg.className = 'text-sm text-center hidden';
+
+        try {
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(Object.fromEntries(new FormData(form)))
+          });
+          const data = await res.json();
+
+          if (data.success) {
+            msg.textContent = successText;
+            msg.className = 'text-sm text-center text-emerald-400';
+            form.reset();
+            form.querySelectorAll('.w3f-key').forEach(el => el.value = WEB3FORMS_KEY); // reset ke baad key wapas set
+          } else {
+            throw new Error(data.message || 'Something went wrong');
+          }
+        } catch (err) {
+          msg.textContent = 'Error: message send nahi hua. Dobara try karo ya WhatsApp par contact karo.';
+          msg.className = 'text-sm text-center text-red-400';
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = original;
+        }
+      });
+    }
+
+    handleForm('demoForm', 'demoMsg', 'Thank you! Aapka free demo booking request mil gaya. Hum jaldi contact karenge.');
+    handleForm('contactForm', 'contactMsg', 'Thank you! Aapka message mil gaya. Hum jaldi reply karenge.');
+  </script>
+</body>
+</html>
